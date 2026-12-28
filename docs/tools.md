@@ -30,16 +30,18 @@ hide:
 
 [13-Chrome_iMacros-Chrome神器iMacros - 让重复操作自动化的浏览器插件](tools/13-Chrome_iMacros/13-Chrome_iMacros.md)
 
+[14-Trae-字节出品的免费AI编程工具 🚀](tools/14-trae/14-trae.md)
 
-<!-- #### 批处理工具
-- [批处理 ftp 一键下载上传工具 V 1.1.0](tools/bat_ftp_tools.md)
-- [批处理 + Server端 文件传输工具 ](tools/apk_upload_tools.md)
-#### 插件
-- [Authenticator(身份验证器)](tools/Chrome_Plugins_Authenticator.md)
-- [Authenticator_MFA Windows 粘贴板工具](tools/Authenticator_MFA_exe.md)
-#### 音乐下载
-- [MusicTag 洗歌工具](/note/2021/2021-12-07-MusicTag/)
-#### 其他
-- [Windows 任务栏上小猫跑步](https://github.com/Kyome22/RunCat_for_windows)
-- [Material Design 色卡](tools/colors.md)
-- [emoji](tools/emoji.md) -->
+[15-CCProxy-最好用的局域网代理工具](tools/15-ccproxy/15-ccproxy.md)
+
+[16-Claude_Code-在 Windows (WSL) 上安装 Claude Code](tools/16-Claude_Code-install/16-Claude_Code-install.md)
+
+[17-Authenticator_MFA-Google Authenticator MFA Windows 计算工具自动粘贴板](tools/17-Authenticator_MFA_exe/17-Authenticator_MFA_exe.md)
+
+[18-apk_upload_tools-批处理 + Server端 文件传输工具](tools/18-apk_upload_tools/18-apk_upload_tools.md)
+
+[19-bat_ftp_tools-批处理 ftp 一键下载上传工具](tools/19-bat_ftp_tools/19-bat_ftp_tools.md)
+
+[20-colors-Material Design 色卡](tools/20-colors/20-colors.md)
+
+[21-emoji-Emoji 速查表](tools/21-emoji/21-emoji.md)

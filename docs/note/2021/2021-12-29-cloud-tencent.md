@@ -19,7 +19,7 @@ GitHub:[https://github.com/ms2008/Xshell-OTP](https://github.com/ms2008/Xshell-O
 
 ## 操作步骤
 
-**提取到 MFA验证的secret值** ，这步请参考 我之前写过的 ["插件 Authenticator(身份验证器)"](https://hi-andy.com/tools/Chrome_Plugins_Authenticator/),用插件提取出 **secret值** 
+**提取到 MFA验证的secret值** ，这步请参考 我之前写过的 ["插件 Authenticator(身份验证器)"](https://hi-andy.com/tools/08-Chrome_Plugins_Authenticator/08-Chrome_Plugins_Authenticator/),用插件提取出 **secret值** 
 
 <img src="/imgs/note/2021/2021-12-29_163855.png">
 
@@ -46,7 +46,7 @@ xsh.Screen.Send("cmd /c echo " +"用户密码"+ otp + "| clip");
 
 以上就完成了腾讯云堡垒机的自动登录操作步骤，至于内部菜单，可以通过自己编写vbs来直接跳转到对应机器上。
 
-进阶小工具 [Google_Authenticator_MFA Windows 计算工具自动粘贴板](https://hi-andy.com/tools/Authenticator_MFA_exe/)
+进阶小工具 [Google_Authenticator_MFA Windows 计算工具自动粘贴板](https://hi-andy.com/tools/17-Authenticator_MFA_exe/17-Authenticator_MFA_exe/)
 
 
 <script src="https://utteranc.es/client.js"

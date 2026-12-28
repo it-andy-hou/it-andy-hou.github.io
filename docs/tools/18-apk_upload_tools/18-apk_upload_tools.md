@@ -1,6 +1,6 @@
 # 批处理 + Server端 文件传输工具
 
-工具打包下载  [上传远程服务器工具 V1.0](../files/apk_upload_tools.zip)
+工具打包下载  [上传远程服务器工具 V1.0](/files/apk_upload_tools.zip)
 
 ## 后端实现原理
 apache cgi 功能实现，具体还是不阐述了。
@@ -18,11 +18,11 @@ apk_upload_tools
 ```
 
 ## 常规入口（右键菜单）
-![2021-05-13_153619.png](\imgs\tools\2021-05-13_153619.png)
+![2021-05-13_153619.png](/imgs/tools/2021-05-13_153619.png)
 
 
 ## 整体功能结构图 
-![apk_upload_tools.png](\imgs\tools\apk_upload_tools.png)
+![apk_upload_tools.png](/imgs/tools/apk_upload_tools.png)
 
 用户打包完成后，通过右键直接上传的方式，直接讲文件推送到指定分类的目录下。
 

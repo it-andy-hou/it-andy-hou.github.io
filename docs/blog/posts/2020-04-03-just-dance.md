@@ -1,5 +1,6 @@
 ---
 date: 2020-04-03
+slug: switch-just-dance-tutorial
 categories:
   - 游戏
 tags:
@@ -25,7 +26,7 @@ tags:
 
 整体的结构图
 
-![20200403_switch](\imgs\game\2020\20200403_switch.png)
+![20200403_switch](/imgs/game/2020/20200403_switch.png)
 
 ## <font style="color: #EF5350;">尬舞</font>
 

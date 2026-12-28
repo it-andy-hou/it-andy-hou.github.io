@@ -1,2 +1,5 @@
 site/
 debug.log
+.DS_Store
+.qoder/
+__pycache__/

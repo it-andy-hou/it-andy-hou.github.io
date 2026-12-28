@@ -4,7 +4,7 @@
 
 ## 下载
 
-工具打包下载 [Google_Authenticator_MFA Windows 计算工具自动粘贴板工具V1.0](../files/Authenticator_MFA Windows.zip)
+工具打包下载 [Google_Authenticator_MFA Windows 计算工具自动粘贴板工具V1.0](/files/Authenticator_MFA Windows.zip)
 
 GitHub 项目地址：[https://github.com/robbiev/two-factor-auth](https://github.com/robbiev/two-factor-auth)
 
@@ -100,7 +100,7 @@ func main() {
 ## 调用方法
 
 已经将代码打包成 **key.exe**文件，调用的时候直接在**key.exe** 后面传参 **secret值**，传入对应的 secret值
-> 如何获取secret值 参考历史文章 [https://hi-andy.com/note/2021/2021-12-29-cloud_tencent/](https://hi-andy.com/note/2021/2021-12-29-cloud_tencent/)
+> 如何获取secret值 参考历史文章 [https://hi-andy.com/note/2021/2021-12-29-cloud-tencent/](https://hi-andy.com/note/2021/2021-12-29-cloud-tencent/)
 
 <img src="/imgs/tools/2021-12-30_150640.png">
 <img src="/imgs/tools/2021-12-30_142233.png">

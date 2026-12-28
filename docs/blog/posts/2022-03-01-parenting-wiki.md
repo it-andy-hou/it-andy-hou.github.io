@@ -1,5 +1,6 @@
 ---
 date: 2022-03-01
+slug: parenting-wiki
 categories:
   - 育儿
 tags:

@@ -1,5 +1,6 @@
 ---
 date: 2020-01-15
+slug: github-for-android
 categories:
   - 技术
 tags:

@@ -1,5 +1,6 @@
 ---
 date: 2018-07-25
+slug: google-play-gcm
 categories:
   - 技术
 tags:

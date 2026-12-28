@@ -1,5 +1,6 @@
 ---
 date: 2021-04-23
+slug: macbook-air-2014-ssd-upgrade
 categories:
   - 硬件
 tags:

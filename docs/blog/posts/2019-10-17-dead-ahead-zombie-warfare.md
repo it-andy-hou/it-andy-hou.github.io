@@ -1,5 +1,6 @@
 ---
 date: 2019-10-17
+slug: dead-ahead-zombie-warfare
 categories:
   - 游戏
 tags:
