@@ -104,16 +104,58 @@
 
         <div class="space-y-8">
 
-            <!-- 项目一：运维辅助智能体 -->
+            <!-- 项目一：万象匣 SSH 运维工具箱（独立开源） -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
                 <!-- 占位图（左边） -->
                 <div class="relative group order-1">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
+                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
+                        <a href="https://hi-andy.com/wanxiang-box/" target="_blank" rel="noopener">
+                            <img src="imgs/wanxiang.png" alt="万象匣 SSH 运维工具箱截图" class="w-full aspect-video object-cover">
+                        </a>
+                    </div>
+                </div>
+                <div class="order-2">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">
+                        <span class="text-emerald-400 font-mono text-sm">Electron / Node.js / SQLite</span>
+                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
+                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
+                        </span>
+                        <span class="text-xs bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 px-2.5 py-0.5 rounded-full">
+                            <i class="fab fa-github text-xs mr-1"></i>开源
+                        </span>
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold mb-4">万象匣 SSH 运维工具箱</h3>
+                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
+                        基于 Electron 的跨平台运维自动化管控平台，源自金融证券核心系统运维场景，现已独立开源。支持千台级服务器批量管理，覆盖脚本执行、远程终端、文件分发、工程编排全流程，并引入 AI 辅助排障与脚本审查。
+                    </p>
+                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
+                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>主机管理：</strong>Excel 批量导入、智能筛选、批量 Ping/SSH 连接探测</li>
+                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>批量执行：</strong>脚本库 + 临时命令并发执行，AI 生成脚本与风险审查</li>
+                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>远程终端：</strong>交互式终端，多会话广播、按键栏、拖拽传输</li>
+                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>文件与工程：</strong>批量上传下载，多步骤任务编排，数据备份</li>
+                    </ul>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://hi-andy.com/wanxiang-box/" target="_blank" rel="noopener" class="inline-block px-6 py-2 rounded-full bg-emerald-600 text-white hover:bg-emerald-500 transition text-sm md:text-base">
+                            <i class="fas fa-globe mr-1"></i>项目官网
+                        </a>
+                        <a href="https://github.com/it-andy-hou/wanxiang-box" target="_blank" rel="noopener" class="inline-block px-6 py-2 rounded-full border border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white transition text-sm md:text-base">
+                            <i class="fab fa-github mr-1"></i>GitHub 开源
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目二：运维辅助智能体 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
+                <!-- 占位图（右边，交替布局） -->
+                <div class="relative group order-1 lg:order-2">
                     <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
                     <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
                         <img src="imgs/ai-ops.png" alt="运维辅助智能体截图" class="w-full aspect-video object-cover">
                     </div>
                 </div>
-                <div class="order-2">
+                <div class="order-2 lg:order-1">
                     <div class="flex flex-wrap items-center gap-2 mb-3">
                         <span class="text-purple-400 font-mono text-sm">Go / Gin / SQLite / AI</span>
                         <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
@@ -131,38 +173,6 @@
                         <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>容灾链路监控：</strong>DSG / 英方链路状态实时查看</li>
                     </ul>
                     <a href="projects/ops-pingtai.html" class="inline-block px-6 py-2 rounded-full border border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
-            </div>
-
-            <!-- 项目二：万象匣 SSH 运维工具箱 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（右边，交替布局） -->
-                <div class="relative group order-1 lg:order-2">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/wanxiang.png" alt="万象匣 SSH 运维工具箱截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2 lg:order-1">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-emerald-400 font-mono text-sm">Electron / Node.js / SQLite</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">万象匣 SSH 运维工具箱</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        面向金融证券核心系统运维场景打造的 Windows 桌面应用，将传统 CGI 运维工具重构为现代化 Electron 客户端。支持千台级服务器批量管理，覆盖脚本执行、文件分发、工程编排全流程。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>主机管理：</strong>Excel 批量导入、智能筛选、批量 Ping/SSH 连接探测</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>批量执行：</strong>脚本库管理 + 临时命令，并发执行，实时进度与日志</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>文件上传：</strong>SCP 批量分发，支持备份覆盖策略，目标路径安全校验</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>工程任务：</strong>多步骤 DAG 编排，失败即停，企业微信通知推送</li>
-                    </ul>
-                    <a href="projects/wanxiang-box.html" class="inline-block px-6 py-2 rounded-full border border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white transition text-sm md:text-base">
                         查看详情
                     </a>
                 </div>
