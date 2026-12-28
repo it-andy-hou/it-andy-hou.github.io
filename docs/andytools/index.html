@@ -1,553 +1,798 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Andy Hou - 十年金融证券运维专家，Vibe Coding 驱动的 AIOps 开发者，个人作品集">
-    <title>Andy Hou | Vibe Coding 作品集</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', 'Microsoft YaHei', sans-serif; }
-        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
-        .hero-gradient { background: radial-gradient(ellipse at 50% 40%, #1e3a8a 0%, #0f172a 65%); }
-        .card-hover { transition: all 0.3s ease; }
-        .card-hover:hover { transform: translateY(-4px); border-color: rgba(59,130,246,0.5); }
-        .qr-popup { display: none; }
-        .qr-popup.active { display: block; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andy Hou · Vibe Coding 作品集</title>
+  <meta name="description" content="Andy Hou，十年金融证券运维，借助 AI 以 Vibe Coding 方式开发运维工具。作品包括开源的万象匣 SSH 运维工具箱、运维辅助智能体、Zabbix 告警看板、Net-Probe 灵犀等。">
+  <meta name="author" content="Andy Hou">
+  <meta name="theme-color" content="#08090d">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://hi-andy.com/andytools/andytools.html">
+  <link rel="icon" href="/assets/logo.jpg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Andy Hou · Vibe Coding 作品集">
+  <meta property="og:description" content="十年金融运维经验，做成真正可用的工具。万象匣 SSH 运维工具箱已开源。">
+  <meta property="og:url" content="https://hi-andy.com/andytools/andytools.html">
+  <meta property="og:image" content="https://hi-andy.com/andytools/imgs/wanxiang.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Andy Hou",
+    "url": "https://hi-andy.com/",
+    "email": "mailto:andy@hi-andy.com",
+    "jobTitle": "运维工程师 / AIOps 开发者",
+    "sameAs": [
+      "https://github.com/it-andy-hou",
+      "https://www.youtube.com/@%E5%A5%87%E6%8A%80%E6%B7%AB%E5%B7%A7%E7%9A%84%E5%AE%89%E8%BF%AA"
+    ]
+  }
+  </script>
+
+  <style>
+    /* ============ Tokens ============ */
+    :root {
+      --bg: #08090d;
+      --bg-2: #0d0f15;
+      --surface: rgb(255 255 255 / .03);
+      --surface-2: rgb(255 255 255 / .055);
+      --line: rgb(255 255 255 / .08);
+      --line-2: rgb(255 255 255 / .14);
+      --text: #eceef3;
+      --muted: #9aa1b2;
+      --faint: #6b7284;
+      --brand: #34d399;
+      --brand-2: #60a5fa;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --wrap: 1180px;
+      --gutter: clamp(20px, 4vw, 40px);
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+      --mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.2, .7, .2, 1);
+    }
+
+    /* ============ Base ============ */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.7 var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; text-wrap: balance; letter-spacing: -.02em; }
+    p { margin: 0; text-wrap: pretty; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+    ::selection { background: rgb(52 211 153 / .3); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto; }
+    .icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon--fill { fill: currentColor; stroke: none; }
+    .mono { font-family: var(--mono); font-size: .8125rem; letter-spacing: 0; }
+
+    .skip {
+      position: fixed; left: 16px; top: -60px; z-index: 100;
+      padding: 8px 14px; border-radius: 10px; background: var(--brand); color: #04120c; font-weight: 600;
+      transition: top .2s;
+    }
+    .skip:focus { top: 16px; }
+
+    /* ============ Nav ============ */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid transparent;
+      background: rgb(8 9 13 / .72);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border-bottom-color: var(--line);
+    }
+    .nav__inner { display: flex; align-items: center; gap: 24px; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; }
+    .brand__mark {
+      display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #04120c; font: 800 13px/1 var(--mono);
+    }
+    .nav__links { display: flex; gap: 4px; margin-left: auto; }
+    .nav__links a {
+      padding: 6px 12px; border-radius: 8px; color: var(--muted); font-size: .9rem;
+      transition: color .2s, background-color .2s;
+    }
+    .nav__links a:hover { color: var(--text); background: var(--surface-2); }
+    .nav__social { display: flex; gap: 2px; padding-left: 16px; border-left: 1px solid var(--line); }
+    .icon-btn {
+      display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 10px;
+      background: transparent; color: var(--muted); font-size: 18px; cursor: pointer;
+      transition: color .2s, background-color .2s;
+    }
+    .icon-btn:hover { color: var(--text); background: var(--surface-2); }
+    @media (max-width: 760px) {
+      .nav__links { display: none; }
+      .nav__social { margin-left: auto; padding-left: 0; border-left: 0; }
+    }
+
+    /* ============ QR popover ============ */
+    .qr {
+      width: min(280px, 82vw); padding: 14px; margin: auto;
+      border: 0; border-radius: 22px; background: #fff; color: #3b4252;
+      box-shadow: 0 30px 80px rgb(0 0 0 / .5);
+      text-align: center; font-size: .875rem;
+    }
+    .qr img { width: 100%; height: auto; border-radius: 12px; }
+    .qr p { margin-top: 10px; }
+    .qr::backdrop { background: rgb(4 5 8 / .6); backdrop-filter: blur(6px); }
+    .qr:popover-open { animation: pop .25s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: scale(.94) translateY(8px); } }
+
+    /* ============ Buttons ============ */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 44px; padding: 0 20px; border-radius: 999px;
+      font-size: .9375rem; font-weight: 600; white-space: nowrap;
+      transition: transform .2s var(--ease), background-color .2s, border-color .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn--primary { background: var(--text); color: var(--bg); }
+    .btn--primary:hover { box-shadow: 0 8px 30px rgb(236 238 243 / .18); }
+    .btn--ghost { border: 1px solid var(--line-2); background: var(--surface); }
+    .btn--ghost:hover { border-color: rgb(255 255 255 / .28); background: var(--surface-2); }
+    .btn--brand { background: var(--brand); color: #04120c; }
+    .btn--brand:hover { box-shadow: 0 8px 30px rgb(52 211 153 / .3); }
+    .btn .icon { font-size: 17px; }
+
+    /* ============ Hero ============ */
+    .hero { position: relative; padding-block: clamp(80px, 13vw, 150px) clamp(64px, 9vw, 110px); isolation: isolate; overflow: clip; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -2;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 30%, transparent 75%);
+      opacity: .55;
+    }
+    .hero::after {
+      content: ""; position: absolute; z-index: -1;
+      left: 50%; top: -220px; width: min(1100px, 140vw); aspect-ratio: 2 / 1; translate: -50% 0;
+      background:
+        radial-gradient(closest-side, rgb(52 211 153 / .2), transparent),
+        radial-gradient(closest-side at 70% 50%, rgb(96 165 250 / .18), transparent);
+      filter: blur(30px);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 6px 14px 6px 8px; border: 1px solid var(--line-2); border-radius: 999px;
+      background: var(--surface); color: var(--muted); font-size: .875rem;
+    }
+    .eyebrow__dot {
+      position: relative; width: 8px; height: 8px; margin-left: 4px; border-radius: 50%; background: var(--brand);
+    }
+    .eyebrow__dot::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--brand);
+      animation: ping 2.4s var(--ease) infinite;
+    }
+    @keyframes ping { 70%, 100% { transform: scale(2); opacity: 0; } }
+    .hero h1 {
+      margin-top: 28px;
+      font-size: clamp(1.95rem, 6.4vw, 4.75rem);
+      font-weight: 800; line-height: 1.08; letter-spacing: -.035em;
+    }
+    .grad {
+      background: linear-gradient(100deg, #6ee7b7 0%, #60a5fa 55%, #a78bfa 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero__lead { max-width: 620px; margin-top: 24px; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.15rem); }
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+    .stats {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: 620px; margin: clamp(48px, 7vw, 72px) 0 0; padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .stats div + div { padding-left: clamp(16px, 4vw, 32px); border-left: 1px solid var(--line); }
+    .stats dt { order: 2; color: var(--faint); font-size: .875rem; }
+    .stats dd { margin: 0; font-size: clamp(1.6rem, 3.4vw, 2.2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.2; }
+    .stats dd small { margin-left: 2px; color: var(--muted); font-size: .5em; font-weight: 600; }
+    .stats div { display: flex; flex-direction: column; }
+
+    /* ============ Section ============ */
+    .section { padding-block: clamp(56px, 8vw, 96px); }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 32px; margin-bottom: clamp(28px, 4vw, 44px); }
+    .kicker { display: block; margin-bottom: 10px; color: var(--brand); font: 600 .8125rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .section__title { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 700; }
+    .section__desc { max-width: 440px; color: var(--muted); font-size: .9375rem; }
+
+    /* ============ Shared bits ============ */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line-2);
+      color: var(--muted); font-size: .75rem; font-weight: 500; line-height: 1.6;
+    }
+    .tag--brand { border-color: rgb(52 211 153 / .35); background: rgb(52 211 153 / .1); color: #6ee7b7; }
+    .tag--wip { border-color: rgb(251 191 36 / .35); background: rgb(251 191 36 / .1); color: #fcd34d; }
+    .tag .icon { font-size: 12px; }
+
+    .checks { display: grid; gap: 10px; }
+    .checks li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; color: var(--muted); font-size: .9rem; line-height: 1.6; }
+    .checks .icon { margin-top: .28em; font-size: 15px; color: var(--accent, var(--brand)); stroke-width: 2.5; }
+    .checks strong { color: var(--text); font-weight: 600; }
+
+    .frame {
+      position: relative; overflow: hidden;
+      border: 1px solid var(--line-2); border-radius: var(--radius-sm);
+      background: var(--bg-2);
+      box-shadow: 0 1px 0 rgb(255 255 255 / .06) inset, 0 24px 60px -20px rgb(0 0 0 / .7);
+    }
+    .frame__bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: rgb(255 255 255 / .025); }
+    .frame__bar i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / .14); }
+    .frame img { width: 100%; height: auto; }
+
+    /* ============ Featured ============ */
+    .featured {
+      --accent: var(--brand);
+      position: relative; overflow: hidden;
+      display: grid; gap: clamp(28px, 4vw, 56px); align-items: center;
+      padding: clamp(24px, 4vw, 48px);
+      border: 1px solid var(--line-2); border-radius: calc(var(--radius) + 8px);
+      background:
+        radial-gradient(120% 80% at 0% 0%, rgb(52 211 153 / .10), transparent 55%),
+        radial-gradient(100% 80% at 100% 100%, rgb(96 165 250 / .08), transparent 55%),
+        var(--surface);
+    }
+    @media (min-width: 960px) { .featured { grid-template-columns: 1.15fr 1fr; } }
+    .featured__media { position: relative; }
+    .featured__media::before {
+      content: ""; position: absolute; inset: 8% 6% -6%; z-index: 0;
+      background: linear-gradient(120deg, rgb(52 211 153 / .45), rgb(96 165 250 / .35));
+      filter: blur(48px); opacity: .5; border-radius: 40px;
+      transition: opacity .5s var(--ease);
+    }
+    .featured:hover .featured__media::before { opacity: .8; }
+    .featured__media .frame { z-index: 1; transition: transform .5s var(--ease); }
+    .featured:hover .featured__media .frame { transform: translateY(-4px); }
+    .featured h3 { margin: 16px 0 6px; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 750; }
+    .featured__en { color: var(--faint); font: 500 .875rem/1.4 var(--mono); }
+    .featured__desc { margin: 18px 0 24px; color: var(--muted); }
+    .featured .checks { margin-bottom: 30px; }
+    .featured__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* ============ Project cards ============ */
+    .grid { display: grid; gap: clamp(16px, 2vw, 24px); grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); }
+    .card {
+      position: relative; display: flex; flex-direction: column;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface);
+      transition: border-color .3s, background-color .3s, transform .4s var(--ease), box-shadow .4s var(--ease);
+    }
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+      transform: translateY(-3px);
+      box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+    .card__media {
+      margin: 10px 10px 0; overflow: hidden; aspect-ratio: 2 / 1;
+      border-radius: calc(var(--radius) - 8px); border: 1px solid var(--line);
+      background: var(--bg-2);
+    }
+    .card__media img { width: 100%; height: 100%; object-fit: cover; object-position: top left; transition: transform .6s var(--ease); }
+    .card:hover .card__media img { transform: scale(1.035); }
+    .card__body { display: flex; flex: 1; flex-direction: column; padding: 22px 24px 24px; }
+    .card__stack { color: var(--accent); }
+    .card__title { margin: 8px 0 10px; font-size: 1.3rem; font-weight: 700; }
+    .card__title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+    .card__title a:focus-visible { outline: none; }
+    .card:has(.card__title a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .card__desc { margin-bottom: 18px; color: var(--muted); font-size: .9375rem; }
+    .card .checks { margin-bottom: 22px; }
+    .card__more {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: auto;
+      color: var(--text); font-size: .875rem; font-weight: 600;
+    }
+    .card__more .icon { transition: transform .3s var(--ease); }
+    .card:hover .card__more .icon { transform: translateX(4px); }
+    .card__more { color: color-mix(in srgb, var(--accent) 70%, white); }
+
+    /* Wide mobile card */
+    .card--wide { display: grid; overflow: hidden; }
+    @media (min-width: 860px) { .card--wide { grid-template-columns: 1fr 1.25fr; } }
+    .phone-stage {
+      position: relative; display: grid; place-items: center; min-height: 340px; padding: 36px 24px 0;
+      margin: 10px; border-radius: calc(var(--radius) - 8px); overflow: hidden;
+      background:
+        radial-gradient(60% 60% at 50% 40%, color-mix(in srgb, var(--accent) 30%, transparent), transparent 70%),
+        var(--bg-2);
+      border: 1px solid var(--line);
+    }
+    .phone {
+      width: min(230px, 62%); align-self: end;
+      padding: 8px 8px 0; border: 1px solid var(--line-2); border-bottom: 0;
+      border-radius: 34px 34px 0 0; background: #111318;
+      box-shadow: 0 -20px 60px -10px rgb(0 0 0 / .6);
+      transition: transform .5s var(--ease);
+    }
+    .phone img { width: 100%; height: 360px; object-fit: cover; object-position: top; border-radius: 27px 27px 0 0; }
+    .card--wide:hover .phone { transform: translateY(-6px); }
+    .card--wide .card__body { padding: clamp(24px, 3.5vw, 40px); justify-content: center; }
+    .note { display: flex; gap: 8px; margin: -6px 0 18px; color: #fcd34d; font-size: .8125rem; opacity: .85; }
+    .note .icon { margin-top: .3em; font-size: 14px; }
+
+    /* Script cards */
+    .grid--3 { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+    .art {
+      position: relative; display: grid; place-content: center; gap: 14px; justify-items: center;
+      margin: 10px 10px 0; aspect-ratio: 16 / 9; overflow: hidden;
+      border: 1px solid var(--line); border-radius: calc(var(--radius) - 8px);
+      background:
+        radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%),
+        linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 22px 22px,
+        var(--bg-2);
+    }
+    .art__icon {
+      display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px;
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+      background: color-mix(in srgb, var(--accent) 14%, var(--bg-2));
+      color: var(--accent); font-size: 26px;
+      box-shadow: 0 10px 30px -8px color-mix(in srgb, var(--accent) 50%, transparent);
+      transition: transform .5s var(--ease);
+    }
+    .card:hover .art__icon { transform: translateY(-3px) rotate(-4deg); }
+    .art__label { color: var(--faint); font: 500 .75rem/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .grid--3 .card__body { padding: 20px 22px 22px; }
+    .grid--3 .card__title { font-size: 1.15rem; }
+
+    /* ============ About ============ */
+    .about { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+    .about__item { padding: 26px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .about__icon {
+      display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 18px;
+      border-radius: 12px; background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent); font-size: 20px;
+    }
+    .about__item h3 { margin-bottom: 8px; font-size: 1.05rem; }
+    .about__item p { color: var(--muted); font-size: .9rem; }
+
+    /* ============ Footer ============ */
+    .footer { padding-block: 56px 40px; border-top: 1px solid var(--line); }
+    .footer__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .footer__title { font-size: clamp(1.3rem, 2.6vw, 1.75rem); font-weight: 700; }
+    .footer__title + p { margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+    .footer__links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .footer__bottom { margin-top: 44px; color: var(--faint); font-size: .8125rem; }
+
+    /* ============ Motion ============ */
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (animation-timeline: view()) {
+        .reveal {
+          animation: rise linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 30%;
+        }
+        @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- 导航栏 -->
-    <nav class="fixed w-full z-50 glass px-4 md:px-6 py-3 flex justify-between items-center">
-        <div class="text-lg md:text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-emerald-400">
-            ANDY HOU
-        </div>
-        <div class="flex items-center space-x-4 md:space-x-5">
-            <!-- 小红书 -->
-            <div class="relative">
-                <button onclick="toggleQR('xhs')" class="text-gray-300 hover:text-red-400 transition text-lg" title="小红书">
-                    <i class="fas fa-book-open"></i>
-                </button>
-                <div id="qr-xhs" class="qr-popup absolute right-0 top-full mt-2 w-44 md:w-56 bg-white rounded-xl shadow-xl z-50 p-2">
-                    <img src="imgs/xiaohongshu.png" alt="小红书二维码" class="w-full rounded-lg">
-                    <p class="text-xs text-gray-500 text-center mt-1">扫码关注小红书</p>
-                </div>
-            </div>
-            <!-- 抖音 -->
-            <div class="relative">
-                <button onclick="toggleQR('dy')" class="text-gray-300 hover:text-pink-400 transition text-lg" title="抖音">
-                    <i class="fab fa-tiktok"></i>
-                </button>
-                <div id="qr-dy" class="qr-popup absolute right-0 top-full mt-2 w-44 md:w-56 bg-white rounded-xl shadow-xl z-50 p-2">
-                    <img src="imgs/douyin.jpg" alt="抖音二维码" class="w-full rounded-lg">
-                    <p class="text-xs text-gray-500 text-center mt-1">扫码关注抖音</p>
-                </div>
-            </div>
-            <!-- YouTube -->
-            <a href="https://www.youtube.com/@%E5%A5%87%E6%8A%80%E6%B7%AB%E5%B7%A7%E7%9A%84%E5%AE%89%E8%BF%AA" target="_blank" class="text-gray-300 hover:text-red-500 transition text-lg" title="YouTube">
-                <i class="fab fa-youtube"></i>
-            </a>
-            <!-- 个人博客 -->
-            <a href="https://hi-andy.com" target="_blank" class="text-gray-300 hover:text-blue-400 transition text-lg" title="个人博客">
-                <i class="fas fa-globe"></i>
-            </a>
-        </div>
-    </nav>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="3" y="10" width="18" height="11" rx="3"/><path d="M12 6v4M8.5 15h.01M15.5 15h.01"/><circle cx="12" cy="4.5" r="1.5"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="15" y="15" width="6" height="6" rx="1.5"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.5 8.5a2.1 2.1 0 0 1-3-3L12 9M17.6 15 22 10.6 13.4 2 9 6.4z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.8 3.1z"/></symbol>
+    <symbol id="i-douyin" viewBox="0 0 24 24"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9a7.4 7.4 0 0 0 4.3 1.4V7.3a4.3 4.3 0 0 1-3.2-1.5z"/></symbol>
+  </svg>
 
-    <!-- Hero 区块 -->
-    <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 hero-gradient pt-16">
-        <div class="inline-flex items-center space-x-2 bg-blue-900/50 border border-blue-500/30 rounded-full px-4 py-1.5 mb-8 text-sm text-blue-300">
-            <i class="fas fa-microchip text-xs"></i>
-            <span>Vibe Coding 驱动 · 从想法到产品</span>
-        </div>
-        <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
-            全栈运维 <span class="text-blue-400">× AI Native</span> 开发
-        </h1>
-        <p class="text-gray-400 text-base md:text-xl max-w-2xl mb-10 leading-relaxed">
-            十年金融证券核心系统运维，借助 Vibe Coding<br class="hidden md:block">
-            将深厚的行业经验转化为真实可用的产品。
-        </p>
-        <a href="#projects" class="px-8 py-3 rounded-lg bg-blue-600 font-semibold hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/30 transition">
-            查看作品集
+  <a class="skip" href="#main">跳到正文</a>
+
+  <!-- ============ Nav ============ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#top" aria-label="Andy Hou，回到顶部">
+        <span class="brand__mark" aria-hidden="true">AH</span>
+        <span>Andy Hou</span>
+      </a>
+      <nav class="nav__links" aria-label="页面导航">
+        <a href="#featured">开源</a>
+        <a href="#work">作品</a>
+        <a href="#mobile">移动端</a>
+        <a href="#scripts">脚本</a>
+        <a href="#about">关于</a>
+      </nav>
+      <div class="nav__social">
+        <button class="icon-btn" type="button" popovertarget="qr-xhs" aria-label="小红书二维码">
+          <svg class="icon"><use href="#i-book"/></svg>
+        </button>
+        <button class="icon-btn" type="button" popovertarget="qr-dy" aria-label="抖音二维码">
+          <svg class="icon icon--fill"><use href="#i-douyin"/></svg>
+        </button>
+        <a class="icon-btn" href="https://www.youtube.com/@%E5%A5%87%E6%8A%80%E6%B7%AB%E5%B7%A7%E7%9A%84%E5%AE%89%E8%BF%AA" target="_blank" rel="noopener" aria-label="YouTube 频道">
+          <svg class="icon icon--fill"><use href="#i-youtube"/></svg>
         </a>
+        <a class="icon-btn" href="https://hi-andy.com" aria-label="个人博客">
+          <svg class="icon"><use href="#i-globe"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div id="qr-xhs" class="qr" popover>
+    <img src="imgs/xiaohongshu.png" width="516" height="619" alt="小红书二维码" loading="lazy" decoding="async">
+    <p>扫码关注小红书</p>
+  </div>
+  <div id="qr-dy" class="qr" popover>
+    <img src="imgs/douyin.jpg" width="1080" height="1613" alt="抖音二维码" loading="lazy" decoding="async">
+    <p>扫码关注抖音</p>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>运维工程师 · AIOps 开发者 · Vibe Coding</p>
+        <h1>十年金融运维经验，<br><span class="grad">做成真正可用的工具。</span></h1>
+        <p class="hero__lead">在证券核心系统一线做了十年运维。现在借助 AI 以 Vibe Coding 的方式，把日常工作里的痛点做成桌面应用、运维平台、移动 App 和浏览器脚本。</p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#work">浏览作品<svg class="icon"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="https://github.com/it-andy-hou/wanxiang-box" target="_blank" rel="noopener">
+            <svg class="icon icon--fill"><use href="#i-github"/></svg>万象匣已开源
+          </a>
+        </div>
+        <dl class="stats">
+          <div><dt>金融证券运维</dt><dd>10<small>+ 年</small></dd></div>
+          <div><dt>自研作品</dt><dd>11<small> 款</small></dd></div>
+          <div><dt>开源项目</dt><dd>1<small> 个</small></dd></div>
+        </dl>
+      </div>
     </section>
 
-    <!-- 个人能力简介 -->
-    <section class="py-16 px-6 max-w-5xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div class="glass p-6 rounded-2xl card-hover">
-                <div class="text-blue-400 text-2xl mb-4"><i class="fas fa-landmark"></i></div>
-                <h3 class="font-bold text-base mb-2">十年金融运维</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">深耕证券行业核心系统，任职国金证券，负责佣金宝、腾讯自选股等后端系统稳定运行，精通大型分布式架构容量规划与保障。</p>
-            </div>
-            <div class="glass p-6 rounded-2xl card-hover">
-                <div class="text-emerald-400 text-2xl mb-4"><i class="fas fa-shield-alt"></i></div>
-                <h3 class="font-bold text-base mb-2">复杂系统实战</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">主导国密系统升级改造、信创化迁移及跨机房数据库容灾演练，具备极强的线上应急处置与故障排查能力。</p>
-            </div>
-            <div class="glass p-6 rounded-2xl card-hover">
-                <div class="text-purple-400 text-2xl mb-4"><i class="fas fa-robot"></i></div>
-                <h3 class="font-bold text-base mb-2">AIOps & 全栈开发</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">主导开发运维辅助智能体、万象匣等自动化平台，借助 AI 工具高效产出，推动从传统运维向 AIOps 智能化转型。</p>
-            </div>
+    <!-- ============ Featured: 万象匣 ============ -->
+    <section class="section" id="featured" aria-labelledby="featured-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Open Source</span>
+            <h2 class="section__title" id="featured-title">精选开源项目</h2>
+          </div>
+          <p class="section__desc">从内部工具独立出来，完全开源，并有独立官网和文档。</p>
         </div>
+
+        <article class="featured reveal">
+          <a class="featured__media" href="https://hi-andy.com/wanxiang-box/" target="_blank" rel="noopener" aria-label="访问万象匣官网">
+            <div class="frame">
+              <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <img src="imgs/wanxiang.png" width="1927" height="921" alt="万象匣 SSH 运维工具箱界面截图" fetchpriority="high" decoding="async">
+            </div>
+          </a>
+          <div>
+            <div class="tags">
+              <span class="tag tag--brand"><svg class="icon icon--fill"><use href="#i-github"/></svg>开源</span>
+              <span class="tag mono">Electron · Node.js · SQLite</span>
+            </div>
+            <h3>万象匣 SSH 运维工具箱</h3>
+            <p class="featured__en">WanXiang Box</p>
+            <p class="featured__desc">基于 Electron 的跨平台运维自动化管控平台，源自金融证券核心系统运维场景，现已独立开源。支持千台级服务器批量管理，覆盖脚本执行、远程终端、文件分发和工程编排全流程，并引入 AI 辅助排障与脚本审查。</p>
+            <ul class="checks">
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>主机管理：</strong>Excel 批量导入、智能筛选、批量 Ping/SSH 连接探测</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>批量执行：</strong>脚本库 + 临时命令并发执行，AI 生成脚本与风险审查</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>远程终端：</strong>交互式终端，多会话广播、按键栏、拖拽传输</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>文件与工程：</strong>批量上传下载，多步骤任务编排，数据备份</span></li>
+            </ul>
+            <div class="featured__cta">
+              <a class="btn btn--brand" href="https://hi-andy.com/wanxiang-box/" target="_blank" rel="noopener">
+                <svg class="icon"><use href="#i-globe"/></svg>项目官网
+              </a>
+              <a class="btn btn--ghost" href="https://github.com/it-andy-hou/wanxiang-box" target="_blank" rel="noopener">
+                <svg class="icon icon--fill"><use href="#i-github"/></svg>GitHub
+                <svg class="icon" style="font-size:14px;opacity:.6"><use href="#i-arrow-up"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- 作品集 -->
-    <section id="projects" class="pb-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold mb-10 flex items-center">
-            <span class="w-2 h-7 bg-blue-500 mr-4 rounded-full"></span>
-            作品集
-        </h2>
+    <!-- ============ Work ============ -->
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Platforms &amp; Tools</span>
+            <h2 class="section__title" id="work-title">运维平台与桌面工具</h2>
+          </div>
+          <p class="section__desc">都来自真实的金融运维场景，均借助 AI 以 Vibe Coding 方式开发。</p>
+        </div>
 
-        <div class="space-y-8">
+        <div class="grid">
 
-            <!-- 项目一：万象匣 SSH 运维工具箱（独立开源） -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（左边） -->
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <a href="https://hi-andy.com/wanxiang-box/" target="_blank" rel="noopener">
-                            <img src="imgs/wanxiang.png" alt="万象匣 SSH 运维工具箱截图" class="w-full aspect-video object-cover">
-                        </a>
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-emerald-400 font-mono text-sm">Electron / Node.js / SQLite</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                        <span class="text-xs bg-emerald-900/60 border border-emerald-500/40 text-emerald-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fab fa-github text-xs mr-1"></i>开源
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">万象匣 SSH 运维工具箱</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        基于 Electron 的跨平台运维自动化管控平台，源自金融证券核心系统运维场景，现已独立开源。支持千台级服务器批量管理，覆盖脚本执行、远程终端、文件分发、工程编排全流程，并引入 AI 辅助排障与脚本审查。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>主机管理：</strong>Excel 批量导入、智能筛选、批量 Ping/SSH 连接探测</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>批量执行：</strong>脚本库 + 临时命令并发执行，AI 生成脚本与风险审查</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>远程终端：</strong>交互式终端，多会话广播、按键栏、拖拽传输</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>文件与工程：</strong>批量上传下载，多步骤任务编排，数据备份</li>
-                    </ul>
-                    <div class="flex flex-wrap gap-3">
-                        <a href="https://hi-andy.com/wanxiang-box/" target="_blank" rel="noopener" class="inline-block px-6 py-2 rounded-full bg-emerald-600 text-white hover:bg-emerald-500 transition text-sm md:text-base">
-                            <i class="fas fa-globe mr-1"></i>项目官网
-                        </a>
-                        <a href="https://github.com/it-andy-hou/wanxiang-box" target="_blank" rel="noopener" class="inline-block px-6 py-2 rounded-full border border-emerald-500 text-emerald-400 hover:bg-emerald-500 hover:text-white transition text-sm md:text-base">
-                            <i class="fab fa-github mr-1"></i>GitHub 开源
-                        </a>
-                    </div>
-                </div>
+          <article class="card reveal" style="--accent:#a78bfa">
+            <div class="card__media"><img src="imgs/ai-ops.png" width="1902" height="807" alt="运维辅助智能体界面截图" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="card__stack mono">Go · Gin · SQLite · AI</span>
+              <h3 class="card__title"><a href="projects/ops-pingtai.html">运维辅助智能体</a></h3>
+              <p class="card__desc">面向金融证券核心运维场景的全栈 AIOps 平台，集 CMDB 资产管理、AI 智能诊断、NTP 批量对时、批量 Ping 检测等能力于一体。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>CMDB：</strong>涵盖 16 种资产类型，Oracle 定时同步</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>AI 诊断：</strong>SSH 连接服务器，AI 辅助定位故障根因</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>批量工具：</strong>NTP 对时、Ping 检测、IP 跨表批量查询</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>容灾监控：</strong>DSG / 英方链路状态实时查看</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <!-- 项目二：运维辅助智能体 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（右边，交替布局） -->
-                <div class="relative group order-1 lg:order-2">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/ai-ops.png" alt="运维辅助智能体截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2 lg:order-1">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-purple-400 font-mono text-sm">Go / Gin / SQLite / AI</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">运维辅助智能体</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        面向金融证券核心运维场景打造的全栈 AIOps 平台。集 CMDB 资产管理、AI 智能诊断、NTP 批量对时、批量 Ping 检测等能力于一体，驱动传统运维向智能化转型。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>CMDB 资产管理：</strong>涵盖 16 种资产类型，Oracle 定时同步</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>AI 智能诊断：</strong>SSH 连接服务器，AI 辅助分析定位故障根因</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>批量运维工具：</strong>NTP 对时、Ping 检测、IP 跨表批量查询</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>容灾链路监控：</strong>DSG / 英方链路状态实时查看</li>
-                    </ul>
-                    <a href="projects/ops-pingtai.html" class="inline-block px-6 py-2 rounded-full border border-purple-500 text-purple-400 hover:bg-purple-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#fb7185">
+            <div class="card__media"><img src="imgs/zabbix.png" width="1892" height="900" alt="Zabbix 告警看板界面截图" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="card__stack mono">Python · CGI · Zabbix API</span>
+              <h3 class="card__title"><a href="projects/zabbix-alert-board.html">Zabbix 告警看板</a></h3>
+              <p class="card__desc">基于 Zabbix API 的实时告警监控看板。聚焦关注主机组的活跃告警，按级别统计汇总，是日常值班巡检的核心工具。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>实时告警：</strong>展示活跃触发器，自动刷新</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>多级统计：</strong>灾难 / 严重 / 一般严重 / 警告 / 信息五级汇总</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>主机组聚焦：</strong>按业务组过滤，并发查询大规模主机</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>维护计划：</strong>标记维护中主机，避免告警误判</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <!-- 项目三：Zabbix 告警看板 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（左边） -->
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-rose-600 to-red-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/zabbix.png" alt="Zabbix 告警看板截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-rose-400 font-mono text-sm">Python / CGI / Zabbix API</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">Zabbix 告警看板</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        基于 Zabbix API 打造的金融级实时告警监控看板。聚焦关注主机组的活跃告警，提供灾难/严重/警告等多级别统计汇总，并发查询大规模主机群，是日常值班巡检的核心工具。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-rose-500 mr-2"></i><strong>实时告警：</strong>调用 Zabbix API 展示活跃触发器，自动刷新</li>
-                        <li><i class="fas fa-check-circle text-rose-500 mr-2"></i><strong>多级统计：</strong>灾难/严重/一般严重/警告/信息五级分类汇总</li>
-                        <li><i class="fas fa-check-circle text-rose-500 mr-2"></i><strong>主机组聚焦：</strong>按业务组过滤，并发查询提升大规模巡检效率</li>
-                        <li><i class="fas fa-check-circle text-rose-500 mr-2"></i><strong>维护计划：</strong>标记维护中主机，避免告警误判，支持维护窗口管理</li>
-                    </ul>
-                    <a href="projects/zabbix-alert-board.html" class="inline-block px-6 py-2 rounded-full border border-rose-500 text-rose-400 hover:bg-rose-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#fbbf24">
+            <div class="card__media"><img src="imgs/wzq.png" width="1927" height="923" alt="发布控制管理系统界面截图" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="card__stack mono">Electron · Node.js · SSH</span>
+              <h3 class="card__title"><a href="projects/release-control.html">发布控制管理系统</a></h3>
+              <p class="card__desc">Windows 端发布流程可视化管理工具。支持生产 / 预发布双环境切换，SSH 远程执行发布任务，完整记录每次发布过程。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>发布控制：</strong>SSH 远程执行，实时日志输出，遇错即停</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>发布历史：</strong>完整记录每次发布，支持模块与日期筛选</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>模块清单：</strong>解析配置文件，可视化展示服务模块</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>服务与版本：</strong>服务器信息管理与版本注册记录查询</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <!-- 项目四：发布控制管理系统 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（右边，交替布局） -->
-                <div class="relative group order-1 lg:order-2">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-600 to-orange-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/wzq.png" alt="发布控制管理系统截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2 lg:order-1">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-amber-400 font-mono text-sm">Electron / Node.js / SSH</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">发布控制管理系统</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        面向金融证券运维团队打造的 Windows 端发布流程可视化管理工具。支持生产/预发布双环境切换，通过 SSH 远程执行发布任务，实时输出日志，完整记录每次发布过程，让运维发布有据可查。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>发布控制：</strong>可视化任务管理，SSH 远程执行，实时日志输出，遇错即停</li>
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>发布历史：</strong>完整记录每次发布详情，支持模块与日期筛选</li>
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>模块清单：</strong>解析配置文件，可视化展示所有服务模块信息</li>
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>服务清单 & 注册版本：</strong>服务器信息管理与版本注册记录查询</li>
-                    </ul>
-                    <a href="projects/release-control.html" class="inline-block px-6 py-2 rounded-full border border-amber-500 text-amber-400 hover:bg-amber-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#60a5fa">
+            <div class="card__media"><img src="imgs/dnspod-tools-2026-02-10_225241.png" width="1700" height="929" alt="DNSPod 域名解析管理工具界面截图" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="card__stack mono">Python · Tkinter · API</span>
+              <h3 class="card__title"><a href="projects/dnspod-tool.html">DNSPod 域名解析管理工具</a></h3>
+              <p class="card__desc">基于腾讯云官方 API 的桌面管理工具，省去 Web 端解析管理的繁琐操作，支持多账户切换、记录检索与批量运维。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>多账户：</strong>配置多组 SecretID/Key 快速切换</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>智能搜索：</strong>主机记录、记录值、备注模糊匹配</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>批量操作：</strong>一键批量启用或禁用解析记录</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>数据安全：</strong>本地配置加密存储，直连官方 API</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <!-- 项目五：DNSPod 域名解析管理工具 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（左边） -->
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-emerald-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/dnspod-tools-2026-02-10_225241.png" alt="DNSPod 域名解析管理工具截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-blue-400 font-mono text-sm">Python / Tkinter / API</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">DNSPod 域名解析管理工具</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        基于腾讯云官方 API 开发的桌面管理工具，彻底解决 Web 端解析管理的繁琐流程。支持多账户快速切换、解析记录实时检索与批量运维，为专业运维人员打造。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>多账户管理：</strong>支持配置多个 SecretID/Key 快速切换</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>智能搜索：</strong>支持主机记录、记录值、备注的模糊匹配</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>高效批量：</strong>一键批量启用或禁用解析记录</li>
-                        <li><i class="fas fa-check-circle text-emerald-500 mr-2"></i><strong>数据安全：</strong>本地配置加密存储，直连官方 API</li>
-                    </ul>
-                    <a href="projects/dnspod-tool.html" class="inline-block px-6 py-2 rounded-full border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#22d3ee">
+            <div class="card__media"><img src="imgs/task.png" width="1854" height="894" alt="任务看板 Task Board 界面截图" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="card__stack mono">Python · CGI · Gemini AI</span>
+              <h3 class="card__title"><a href="projects/task-board.html">任务看板 Task Board</a></h3>
+              <p class="card__desc">个人运维日常工作的轻量看板。三栏任务流转，AI 自动生成日报周报，并通过 Gemini + 企业微信 Webhook 推送进展。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>看板管理：</strong>三栏拖拽流转，优先级、工时、截止日期</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>日报：</strong>汇总进行中任务，一键复制今日总结与明日计划</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>周报：</strong>按周汇总完成任务，支持多周回溯与归档</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>AI 推送：</strong>Gemini 分析任务，Markdown 推送至企业微信群</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <!-- 项目六：任务看板 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（右边，交替布局） -->
-                <div class="relative group order-1 lg:order-2">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-cyan-600 to-sky-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/task.png" alt="任务看板 Task Board 截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2 lg:order-1">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-cyan-400 font-mono text-sm">Python / CGI / Gemini AI</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">任务看板 Task Board</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        面向个人运维日常工作管理打造的轻量看板工具。三栏式任务流转（待办/进行中/已完成），内置 AI 驱动的日报周报自动生成，以及 Gemini + 企业微信 Webhook 的智能推送，让工作进展实时可见。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-cyan-500 mr-2"></i><strong>看板管理：</strong>三栏拖拽流转，优先级、工时、截止日期全覆盖</li>
-                        <li><i class="fas fa-check-circle text-cyan-500 mr-2"></i><strong>日报生成：</strong>自动汇总进行中任务，一键复制今日总结 & 明日计划</li>
-                        <li><i class="fas fa-check-circle text-cyan-500 mr-2"></i><strong>周报生成：</strong>按周汇总完成任务，支持多周回溯和历史归档</li>
-                        <li><i class="fas fa-check-circle text-cyan-500 mr-2"></i><strong>AI 推送：</strong>调用 Gemini 分析任务，Markdown 格式推送至企业微信群</li>
-                    </ul>
-                    <a href="projects/task-board.html" class="inline-block px-6 py-2 rounded-full border border-cyan-500 text-cyan-400 hover:bg-cyan-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#c084fc">
+            <div class="card__media"><img src="imgs/h5.png" width="1435" height="876" alt="H5 多环境打包工具界面截图" loading="lazy" decoding="async"></div>
+            <div class="card__body">
+              <span class="card__stack mono">Python · CGI · Shell</span>
+              <h3 class="card__title"><a href="projects/h5-package.html">H5 多环境打包工具</a></h3>
+              <p class="card__desc">H5 应用多环境打包平台。仿真 / 0915 测试 / 灰度 / 生产四套环境一键切换，生产环境二次确认，打包完成自动通知。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>多环境：</strong>FZ / 0915 / PRE / SC 可视化选择，一键触发</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>生产保护：</strong>强制二次确认弹窗，防止误操作</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>部署状态：</strong>最近生产部署记录，含执行人 / Git 版本 / JIRA</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>微信通知：</strong>打包完成自动推送企业微信群</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
-
-            <!-- 项目七：H5 多环境打包工具 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 占位图（左边） -->
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-violet-600 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/h5.png" alt="H5 多环境打包工具截图" class="w-full aspect-video object-cover">
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-violet-400 font-mono text-sm">Python / CGI / Shell</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">H5 多环境打包工具</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        面向 H5 应用发布流程打造的多环境打包平台。支持仿真/0915测试/灰度/生产四套环境一键切换，生产环境设有二次确认保护，打包完成自动推送企业微信，将繁琐的手动打包流程标准化、可追溯化。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-violet-500 mr-2"></i><strong>多环境支持：</strong>FZ/0915/PRE/SC 四套环境可视化选择，一键触发</li>
-                        <li><i class="fas fa-check-circle text-violet-500 mr-2"></i><strong>生产保护：</strong>生产环境强制二次确认弹窗，防止误操作</li>
-                        <li><i class="fas fa-check-circle text-violet-500 mr-2"></i><strong>部署状态：</strong>实时展示最近生产部署记录，含执行人/Git版本/JIRA</li>
-                        <li><i class="fas fa-check-circle text-violet-500 mr-2"></i><strong>微信通知：</strong>打包完成自动推送佣金宝出包小分队企业微信群</li>
-                    </ul>
-                    <a href="projects/h5-package.html" class="inline-block px-6 py-2 rounded-full border border-violet-500 text-violet-400 hover:bg-violet-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
-            </div>
+          </article>
 
         </div>
+      </div>
     </section>
 
-    <!-- 移动端应用 -->
-    <section class="pb-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold mb-10 flex items-center">
-            <span class="w-2 h-7 bg-green-500 mr-4 rounded-full"></span>
-            移动端应用
-        </h2>
-
-        <div class="space-y-8">
-
-            <!-- Net-Probe · 灵犀 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <!-- 截图（左边） -->
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-green-600 to-emerald-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl">
-                        <img src="imgs/net-probe.png" alt="Net-Probe 灵犀截图" class="w-full aspect-video object-cover object-top">
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-green-400 font-mono text-sm">Flutter / iOS / Android</span>
-                        <span class="text-xs bg-purple-900/60 border border-purple-500/40 text-purple-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-microchip text-xs mr-1"></i>Vibe Coding
-                        </span>
-                        <span class="text-xs bg-yellow-900/60 border border-yellow-500/40 text-yellow-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-code-branch text-xs mr-1"></i>开发中
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">Net-Probe · 灵犀</h3>
-                    <p class="text-gray-400 mb-3 leading-relaxed text-sm md:text-base">
-                        基于 Flutter 开发的跨平台移动端网络拨测工具。在脱离 PC 的场景下，用手机快速验证服务器、API 及网络节点的连通性。支持 TCP / HTTP / HTTPS / ICMP 四种协议，可强制指定 IPv4/IPv6 网络栈，精准排障不误判。
-                    </p>
-                    <p class="text-yellow-500/80 text-xs mb-5 flex items-center gap-1.5">
-                        <i class="fas fa-hammer"></i>
-                        该项目目前正在积极开发中，功能持续迭代，敬请期待正式发布。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><strong>多协议拨测：</strong>TCP 端口、HTTP/HTTPS 状态码、ICMP Ping，忽略 SSL 证书错误</li>
-                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><strong>双栈控制：</strong>强制 IPv4 / IPv6 / 自动，规避双栈 Fallback 误判</li>
-                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><strong>并发全测：</strong>一键全测 + 随时停止，左滑单节点重测，进度实时可见</li>
-                        <li><i class="fas fa-check-circle text-green-500 mr-2"></i><strong>JSON 配置：</strong>导入即用，本地持久化，App 重启不丢失配置</li>
-                    </ul>
-                    <a href="projects/net-probe.html" class="inline-block px-6 py-2 rounded-full border border-green-500 text-green-400 hover:bg-green-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
-            </div>
-
+    <!-- ============ Mobile ============ -->
+    <section class="section" id="mobile" aria-labelledby="mobile-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Mobile</span>
+            <h2 class="section__title" id="mobile-title">移动端应用</h2>
+          </div>
+          <p class="section__desc">离开电脑时，用手机也能完成排障。</p>
         </div>
+
+        <article class="card card--wide reveal" style="--accent:#4ade80">
+          <div class="phone-stage">
+            <div class="phone"><img src="imgs/net-probe.png" width="706" height="1600" alt="Net-Probe 灵犀 App 截图" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="card__body">
+            <div class="tags">
+              <span class="tag mono">Flutter · iOS · Android</span>
+              <span class="tag tag--wip"><svg class="icon"><use href="#i-hammer"/></svg>开发中</span>
+            </div>
+            <h3 class="card__title" style="font-size:1.6rem;margin-top:16px"><a href="projects/net-probe.html">Net-Probe · 灵犀</a></h3>
+            <p class="card__desc">基于 Flutter 的跨平台网络拨测工具，用手机快速验证服务器、API 及网络节点的连通性。支持 TCP / HTTP / HTTPS / ICMP 四种协议，可强制指定 IPv4 / IPv6 网络栈。</p>
+            <p class="note"><svg class="icon"><use href="#i-hammer"/></svg>项目正在开发中，功能持续迭代。</p>
+            <ul class="checks">
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>多协议拨测：</strong>TCP 端口、HTTP/HTTPS 状态码、ICMP Ping，可忽略证书错误</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>双栈控制：</strong>强制 IPv4 / IPv6 / 自动，规避双栈 Fallback 误判</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>并发全测：</strong>一键全测、随时停止，左滑单节点重测</span></li>
+              <li><svg class="icon"><use href="#i-check"/></svg><span><strong>JSON 配置：</strong>导入即用，本地持久化</span></li>
+            </ul>
+            <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <!-- Tampermonkey 脚本 -->
-    <section class="pb-20 px-6 max-w-7xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-bold mb-10 flex items-center">
-            <span class="w-2 h-7 bg-orange-500 mr-4 rounded-full"></span>
-            Tampermonkey 脚本
-        </h2>
+    <!-- ============ Scripts ============ -->
+    <section class="section" id="scripts" aria-labelledby="scripts-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="kicker">Tampermonkey</span>
+            <h2 class="section__title" id="scripts-title">浏览器脚本</h2>
+          </div>
+          <p class="section__desc">不改造系统本身，用油猴脚本给内部系统补上缺失的效率功能。</p>
+        </div>
 
-        <div class="space-y-8">
+        <div class="grid grid--3">
 
-            <!-- 脚本一：EBOOS 流程瓶颈透视助手 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-sky-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl aspect-video flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
-                        <i class="fas fa-stream text-5xl text-blue-400 mb-4"></i>
-                        <p class="text-gray-400 text-sm tracking-widest uppercase">EBOOS Flow Inspector</p>
-                        <div class="flex gap-3 mt-4 flex-wrap justify-center px-4">
-                            <span class="text-xs bg-blue-900/60 border border-blue-500/30 text-blue-300 px-2 py-0.5 rounded-full">待我审批</span>
-                            <span class="text-xs bg-sky-900/60 border border-sky-500/30 text-sky-300 px-2 py-0.5 rounded-full">流程看板</span>
-                            <span class="text-xs bg-indigo-900/60 border border-indigo-500/30 text-indigo-300 px-2 py-0.5 rounded-full">阻塞分析</span>
-                            <span class="text-xs bg-cyan-900/60 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-full">催办</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-blue-400 font-mono text-sm">Tampermonkey / JavaScript</span>
-                        <span class="text-xs bg-orange-900/60 border border-orange-500/40 text-orange-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-puzzle-piece text-xs mr-1"></i>油猴脚本
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">EBOOS 流程瓶颈透视助手</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        注入 EBOOS 系统的工作流效率插件。右下角悬浮双按钮，一键掌握待我审批队列与我的在途流程，精准定位流程阻塞在哪个审批人手中，告别反复翻页查进度。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>待我审批：</strong>汇总所有待审流程，显示申请人、送审时间及等待时长</li>
-                        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>流程看板：</strong>Top 10 阻塞分布统计，精准识别卡单审批人</li>
-                        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>审批日志：</strong>异步加载每条流程的上步完成人与完成时间</li>
-                        <li><i class="fas fa-check-circle text-blue-500 mr-2"></i><strong>数据并发：</strong>三路 API 并发拉取，自动去重合并，确保数据完整</li>
-                    </ul>
-                    <a href="projects/eboos.html" class="inline-block px-6 py-2 rounded-full border border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#38bdf8">
+            <div class="art" aria-hidden="true">
+              <span class="art__icon"><svg class="icon"><use href="#i-flow"/></svg></span>
+              <span class="art__label">Flow Inspector</span>
             </div>
-
-            <!-- 脚本二：ITSM 快速搜索下载工具 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <div class="relative group order-1 lg:order-2">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-teal-600 to-emerald-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl aspect-video flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
-                        <i class="fas fa-search text-5xl text-teal-400 mb-4"></i>
-                        <p class="text-gray-400 text-sm tracking-widest uppercase">ITSM Toolbox</p>
-                        <div class="flex gap-3 mt-4 flex-wrap justify-center px-4">
-                            <span class="text-xs bg-teal-900/60 border border-teal-500/30 text-teal-300 px-2 py-0.5 rounded-full">CMDB 搜索</span>
-                            <span class="text-xs bg-emerald-900/60 border border-emerald-500/30 text-emerald-300 px-2 py-0.5 rounded-full">值班查询</span>
-                            <span class="text-xs bg-cyan-900/60 border border-cyan-500/30 text-cyan-300 px-2 py-0.5 rounded-full">网络表单</span>
-                            <span class="text-xs bg-green-900/60 border border-green-500/30 text-green-300 px-2 py-0.5 rounded-full">Excel 导出</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="order-2 lg:order-1">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-teal-400 font-mono text-sm">Tampermonkey / JavaScript</span>
-                        <span class="text-xs bg-orange-900/60 border border-orange-500/40 text-orange-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-puzzle-piece text-xs mr-1"></i>油猴脚本
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">ITSM 快速搜索下载工具</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        注入 ITSM 系统的多功能工具箱。悬浮搜索按钮一键展开面板，免去繁琐页面跳转，直接完成资产搜索、资源下载、值班查看，并内置网络申请表单生成器，支持 IP 机房自动识别与 Excel 导出。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-teal-500 mr-2"></i><strong>CMDB 搜索：</strong>关键字模糊搜索资源，支持名称/IP/负责人/应用名</li>
-                        <li><i class="fas fa-check-circle text-teal-500 mr-2"></i><strong>一键下载：</strong>导出当前用户所有资产信息为 Excel 文件</li>
-                        <li><i class="fas fa-check-circle text-teal-500 mr-2"></i><strong>我的值班：</strong>自动展示本月+下月值班安排，过期自动过滤</li>
-                        <li><i class="fas fa-check-circle text-teal-500 mr-2"></i><strong>网络申请表单：</strong>IP 机房自动识别，生成标准申请表格并导出 Excel</li>
-                    </ul>
-                    <a href="projects/itsm.html" class="inline-block px-6 py-2 rounded-full border border-teal-500 text-teal-400 hover:bg-teal-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+            <div class="card__body">
+              <span class="card__stack mono">Tampermonkey · JavaScript</span>
+              <h3 class="card__title"><a href="projects/eboos.html">EBOOS 流程瓶颈透视助手</a></h3>
+              <p class="card__desc">一键查看待我审批与我的在途流程，定位流程卡在哪位审批人手中。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>待我审批：</strong>申请人、送审时间与等待时长</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>流程看板：</strong>Top 10 阻塞分布，识别卡单审批人</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>数据并发：</strong>三路 API 并发拉取，自动去重合并</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
             </div>
+          </article>
 
-            <!-- 脚本三：科管填表助手 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center glass p-6 md:p-8 rounded-3xl">
-                <div class="relative group order-1">
-                    <div class="absolute -inset-1 bg-gradient-to-r from-amber-600 to-yellow-600 rounded-2xl blur opacity-25 group-hover:opacity-60 transition duration-1000"></div>
-                    <div class="relative glass rounded-2xl overflow-hidden shadow-2xl aspect-video flex flex-col items-center justify-center bg-gradient-to-br from-slate-800 to-slate-900">
-                        <i class="fas fa-file-invoice text-5xl text-amber-400 mb-4"></i>
-                        <p class="text-gray-400 text-sm tracking-widest uppercase">Ke Form Assistant</p>
-                        <div class="flex gap-3 mt-4 flex-wrap justify-center px-4">
-                            <span class="text-xs bg-amber-900/60 border border-amber-500/30 text-amber-300 px-2 py-0.5 rounded-full">智能填报</span>
-                            <span class="text-xs bg-yellow-900/60 border border-yellow-500/30 text-yellow-300 px-2 py-0.5 rounded-full">行情费用</span>
-                            <span class="text-xs bg-orange-900/60 border border-orange-500/30 text-orange-300 px-2 py-0.5 rounded-full">报销提醒</span>
-                            <span class="text-xs bg-red-900/60 border border-red-500/30 text-red-300 px-2 py-0.5 rounded-full">供应商匹配</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="order-2">
-                    <div class="flex flex-wrap items-center gap-2 mb-3">
-                        <span class="text-amber-400 font-mono text-sm">Tampermonkey / JavaScript</span>
-                        <span class="text-xs bg-orange-900/60 border border-orange-500/40 text-orange-300 px-2.5 py-0.5 rounded-full">
-                            <i class="fas fa-puzzle-piece text-xs mr-1"></i>油猴脚本
-                        </span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-bold mb-4">科管填表助手</h3>
-                    <p class="text-gray-400 mb-5 leading-relaxed text-sm md:text-base">
-                        注入采购管理系统的 IT 费用填报效率工具。针对行情数据授权费用的 IT 采购结果确认表，实现深沪 LEVEL2、港股、美股、恒指等多市场数据一键勾选或粘贴填报，并自动匹配供应商和项目，同步提醒未完成的 IT 类报销单。
-                    </p>
-                    <ul class="space-y-2.5 mb-7 text-sm md:text-base">
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>勾选填报：</strong>深圳/上海 LEVEL2 行情费用一键勾选，自动填入供应商与项目</li>
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>粘贴填报：</strong>港股/美股/恒指/芝加哥等数据粘贴解析，智能拆分多市场费用</li>
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>智能匹配：</strong>内置市场-供应商-项目数据库，自动填入对应字段，零手动输入</li>
-                        <li><i class="fas fa-check-circle text-amber-500 mr-2"></i><strong>报销提醒：</strong>登录时自动检测并提醒未完成的 IT 类电子报销单</li>
-                    </ul>
-                    <a href="projects/ke.html" class="inline-block px-6 py-2 rounded-full border border-amber-500 text-amber-400 hover:bg-amber-500 hover:text-white transition text-sm md:text-base">
-                        查看详情
-                    </a>
-                </div>
+          <article class="card reveal" style="--accent:#2dd4bf">
+            <div class="art" aria-hidden="true">
+              <span class="art__icon"><svg class="icon"><use href="#i-search"/></svg></span>
+              <span class="art__label">ITSM Toolbox</span>
             </div>
+            <div class="card__body">
+              <span class="card__stack mono">Tampermonkey · JavaScript</span>
+              <h3 class="card__title"><a href="projects/itsm.html">ITSM 快速搜索下载工具</a></h3>
+              <p class="card__desc">悬浮面板直接完成资产搜索、资源下载与值班查看，内置网络申请表单生成器。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>CMDB 搜索：</strong>按名称 / IP / 负责人 / 应用名模糊搜索</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>我的值班：</strong>本月与下月值班安排</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>网络申请：</strong>IP 机房自动识别，导出 Excel</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
+
+          <article class="card reveal" style="--accent:#fbbf24">
+            <div class="art" aria-hidden="true">
+              <span class="art__icon"><svg class="icon"><use href="#i-file"/></svg></span>
+              <span class="art__label">Form Assistant</span>
+            </div>
+            <div class="card__body">
+              <span class="card__stack mono">Tampermonkey · JavaScript</span>
+              <h3 class="card__title"><a href="projects/ke.html">科管填表助手</a></h3>
+              <p class="card__desc">行情数据授权费用的 IT 采购确认表一键填报，自动匹配供应商与项目。</p>
+              <ul class="checks">
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>勾选填报：</strong>深沪 LEVEL2 行情费用一键勾选</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>粘贴填报：</strong>港股 / 美股 / 恒指等数据智能拆分</span></li>
+                <li><svg class="icon"><use href="#i-check"/></svg><span><strong>报销提醒：</strong>登录时提醒未完成的 IT 类报销单</span></li>
+              </ul>
+              <span class="card__more" aria-hidden="true">查看详情<svg class="icon"><use href="#i-arrow"/></svg></span>
+            </div>
+          </article>
 
         </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-10 border-t border-gray-800 text-center px-6">
-        <div class="flex justify-center space-x-6 mb-4 text-gray-400 text-xl">
-            <a href="mailto:andy@hi-andy.com" class="hover:text-blue-400 transition" title="发送邮件">
-                <i class="fas fa-envelope"></i>
-            </a>
-            <a href="https://hi-andy.com" target="_blank" class="hover:text-blue-400 transition" title="个人博客">
-                <i class="fas fa-globe"></i>
-            </a>
-            <a href="https://www.youtube.com/@%E5%A5%87%E6%8A%80%E6%B7%AB%E5%B7%A7%E7%9A%84%E5%AE%89%E8%BF%AA" target="_blank" class="hover:text-red-500 transition" title="YouTube">
-                <i class="fab fa-youtube"></i>
-            </a>
+    <!-- ============ About ============ -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="section__head">
+          <div>
+            <span class="kicker">About</span>
+            <h2 class="section__title" id="about-title">关于我</h2>
+          </div>
         </div>
-        <p class="text-gray-600 text-sm">© 2026 Andy Hou · Built with Vibe Coding on GitHub Pages.</p>
-    </footer>
+        <div class="about">
+          <div class="about__item reveal" style="--accent:#60a5fa">
+            <div class="about__icon"><svg class="icon"><use href="#i-landmark"/></svg></div>
+            <h3>十年金融运维</h3>
+            <p>深耕证券行业核心系统，任职国金证券，负责佣金宝、腾讯自选股等后端系统稳定运行，熟悉大型分布式架构的容量规划与保障。</p>
+          </div>
+          <div class="about__item reveal" style="--accent:#34d399">
+            <div class="about__icon"><svg class="icon"><use href="#i-shield"/></svg></div>
+            <h3>复杂系统实战</h3>
+            <p>主导国密系统升级改造、信创化迁移及跨机房数据库容灾演练，具备线上应急处置与故障排查经验。</p>
+          </div>
+          <div class="about__item reveal" style="--accent:#a78bfa">
+            <div class="about__icon"><svg class="icon"><use href="#i-bot"/></svg></div>
+            <h3>AIOps 与全栈开发</h3>
+            <p>主导开发运维辅助智能体、万象匣等自动化平台，借助 AI 工具高效产出，推动传统运维向 AIOps 转型。</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        function toggleQR(id) {
-            const el = document.getElementById('qr-' + id);
-            document.querySelectorAll('.qr-popup').forEach(qr => {
-                if (qr.id !== 'qr-' + id) qr.classList.remove('active');
-            });
-            el.classList.toggle('active');
-        }
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.relative')) {
-                document.querySelectorAll('.qr-popup').forEach(qr => qr.classList.remove('active'));
-            }
-        });
-    </script>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <p class="footer__title">有想法？聊聊。</p>
+          <p>运维自动化、AIOps 或工具合作，欢迎来信。</p>
+        </div>
+        <div class="footer__links">
+          <a class="btn btn--primary" href="mailto:andy@hi-andy.com"><svg class="icon"><use href="#i-mail"/></svg>andy@hi-andy.com</a>
+          <a class="btn btn--ghost" href="https://github.com/it-andy-hou" target="_blank" rel="noopener"><svg class="icon icon--fill"><use href="#i-github"/></svg>GitHub</a>
+          <a class="btn btn--ghost" href="https://hi-andy.com"><svg class="icon"><use href="#i-globe"/></svg>博客</a>
+        </div>
+      </div>
+      <p class="footer__bottom">© 2026 Andy Hou · Built with Vibe Coding on GitHub Pages.</p>
+    </div>
+  </footer>
 
 </body>
 </html>
